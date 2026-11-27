@@ -1,5 +1,7 @@
 # Plataforma de Registro Masivo de Alta Concurrencia
 
+<img width="1845" height="1058" alt="image" src="https://github.com/user-attachments/assets/0f4a1f8f-3eff-4f00-a81d-d023e121f3e9" />
+
 MVP de portafolio para registro de eventos con alta demanda. La sala de espera distribuye el acceso mediante tickets en Redis; la API valida y reserva cupo atómicamente, publica el registro en RabbitMQ y responde `202 Accepted`. Un worker persiste el mensaje en MySQL y el frontend consulta el estado hasta completar el procesamiento.
 
 > **Estado del proyecto:** implementación local demostrable; no se afirma que soporte miles de usuarios hasta publicar resultados de pruebas reproducibles. La capacidad validada depende del entorno y de los límites configurados.
@@ -49,6 +51,8 @@ k6 run tests/load/registrations.js
 La prueba escala hasta 200 usuarios virtuales; `BASE_URL` y `EVENT_ID` permiten cambiar destino y evento. Se miden aceptación, fallos HTTP y latencia p95. No se incluyen resultados ficticios: ejecútala contra el entorno objetivo y registra fecha, configuración del equipo, commit, umbrales y resumen de k6 aquí antes de publicar afirmaciones de rendimiento.
 
 El rate limit predeterminado de la sala es 30 tickets/minuto por IP. Como k6 suele generar carga desde una sola IP, para medir el flujo de carga local (en lugar del rate limit) puedes elevar ese límite temporalmente:
+
+<img width="1864" height="884" alt="image" src="https://github.com/user-attachments/assets/5d89c6bb-fa56-4931-976a-9d8e2cfc0a3a" />
 
 ```powershell
 $env:WAITING_ROOM_PERMIT_LIMIT = "1000"
